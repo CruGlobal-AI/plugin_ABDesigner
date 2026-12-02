@@ -158,6 +158,7 @@ export default function (AB) {
          require("./mobile/ABMobileViewFormTextbox"),
          require("./mobile/ABMobileViewLabel"),
          require("./mobile/ABMobileViewGrid"),
+         require("./mobile/ABMobileViewMenu"),
          require("./mobile/ABMobileViewList"),
          require("./mobile/ABMobileViewTimeline"),
       ].forEach((V) => {
