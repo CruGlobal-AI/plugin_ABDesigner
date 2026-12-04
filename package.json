@@ -1,6 +1,6 @@
 {
   "name": "abdesigner",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "(AppBuilder) A UI for designing AB resources.",
   "main": "index.js",
   "scripts": {
@@ -41,5 +41,10 @@
     "codemirror": "^6.0.1",
     "path": "^0.12.7",
     "semver": "^7.8.6"
+  },
+  "overrides": {
+    "js-yaml": "^4.3.2",
+    "minimatch@^4": "^4.2.6",
+    "nanoid": "^3.3.18"
   }
 }
