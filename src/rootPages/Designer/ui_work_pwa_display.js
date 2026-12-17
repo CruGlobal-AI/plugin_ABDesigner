@@ -9,6 +9,24 @@
 
 import UI_Class from "./ui_class";
 
+/**
+ * appSlug
+ * Turn an App's .name into the slug used in the Mobile PWA URL:
+ *    /{tenant}/mobile/{slug}   ex: "kitchen_pwa" -> "kitchen-pwa"
+ * NOTE: copy of ab_service_definition_manager utils/appSlug.js, which the
+ * server uses to find the App. Keep them the same.
+ * @param {string} name
+ * @return {string}
+ */
+function appSlug(name) {
+   return String(name || "")
+      .normalize("NFKD")
+      .replace(/[̀-ͯ]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+}
+
 export default function (AB) {
    const UIClass = UI_Class(AB);
    const L = UIClass.L();
@@ -171,10 +189,11 @@ export default function (AB) {
 
          let origin = document.location.origin;
          let tenantID = this.AB.Tenant.id();
-         let appID = this.currentPage.application.id;
-         let urlIFrame = `${origin}/mobile/app/${tenantID}/${appID}?route=${page.route}`;
+         let slug = appSlug(this.currentPage.application.name);
+         let urlApp = `${origin}/${tenantID}/mobile/${slug}`;
+         let urlIFrame = `${urlApp}?route=${page.route}`;
          if (page.menuType == "tab") {
-            urlIFrame = `${origin}/mobile/app/${tenantID}/${appID}?route=tabs/${page.route}`;
+            urlIFrame = `${urlApp}?route=tabs/${page.route}`;
          }
 
          $iframe.load(urlIFrame);
